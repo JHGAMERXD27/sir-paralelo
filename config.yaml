@@ -1,0 +1,32 @@
+# Parámetros por defecto de la simulación SIR estocástica en retícula.
+# Todos se pueden cambiar por línea de comandos (ver --help de cada script).
+
+modelo:
+  beta: 0.06            # probabilidad de contagio por vecino infectado y por día
+  gamma: 0.10           # probabilidad diaria de recuperarse
+  mu: 0.005             # probabilidad diaria de morir (excluyente con gamma)
+  dias: 365             # días simulados
+  semilla: 42           # semilla del RNG por contador
+
+datos:
+  n: 1000                     # lado de la grilla (n x n personas)
+  frac_infectados: 0.0001     # 0.01 % de infectados iniciales
+  min_infectados: 1           # al menos un foco aunque la grilla sea pequeña
+  usar_susceptibilidad: true  # multiplicar beta por una matriz aleatoria
+  sus_min: 0.5                # susceptibilidad mínima
+  sus_max: 1.5                # susceptibilidad máxima
+  semilla_datos: 42           # semilla de los datos sintéticos
+
+estadisticas:
+  dias_r0: 10           # días iniciales (S ~ N) usados para el R0 empírico
+
+experimentos:
+  procesos: [1, 2, 4, 8]
+  repeticiones: 5
+
+animacion:
+  n: 500                # grilla reducida para que el video pese poco
+  procesos: 8
+  frame_cada: 3         # un frame cada 3 días
+  fps: 15
+  gif_cada: 2           # el gif usa uno de cada 2 frames del mp4

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# Frames y grillas intermedias (se regeneran con run_all); los CSV y resúmenes sí se guardan
+resultados/**/*.npy
+resultados/**/*.npz
+resultados/seq50/
+resultados/mpi50/
+resultados/mpi1000_*/
+informe/*.typ
