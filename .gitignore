@@ -8,3 +8,6 @@ resultados/seq50/
 resultados/mpi50/
 resultados/mpi1000_*/
 informe/*.typ
+
+entregables/
+entregables_sir_paralelo.zip
