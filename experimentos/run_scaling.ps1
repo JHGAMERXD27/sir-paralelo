@@ -4,7 +4,10 @@ param(
     [int[]]$Procesos = @(1, 2, 4, 8),
     [int]$Repeticiones = 5,
     [int]$N = 1000,
-    [string]$Python = "python"
+    [string]$Python = "python",
+    # MS-MPI: cuántas vueltas de espera activa antes de ceder la CPU. Con 1 el proceso
+    # que espera (Waitall/Allreduce) no le roba el núcleo a su hermano SMT.
+    [int]$SpinLimit = 1
 )
 $ErrorActionPreference = "Stop"
 $raiz = Split-Path -Parent $PSScriptRoot
@@ -15,7 +18,7 @@ if (Test-Path $csv) { Remove-Item $csv }
 foreach ($r in 1..$Repeticiones) {          # repetición por fuera: reparte el ruido entre p
     foreach ($p in $Procesos) {
         Write-Host "p=$p repeticion=$r"
-        mpiexec -n $p $Python paralelo/sir_mpi.py --n $N `
+        mpiexec -env MPICH_PROGRESS_SPIN_LIMIT $SpinLimit -n $p $Python paralelo/sir_mpi.py --n $N `
             --estado-inicial "data/estado_inicial_$N.npy" `
             --susceptibilidad "data/susceptibilidad_$N.npy" `
             --solo-tiempos --tiempos $csv --repeticion $r | Out-Null

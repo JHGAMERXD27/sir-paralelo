@@ -1,0 +1,5 @@
+procesos,t_total_mediana,t_computo_mediana,t_comunicacion_mediana,t_reduccion_mediana,t_total_desv,t_computo_desv,t_comunicacion_desv,t_reduccion_desv,speedup,eficiencia
+1,7.1931,7.1593,0.0253,0.0069,0.4956,0.4946,0.0008,0.0003,1.000,1.000
+2,4.3078,4.1708,0.0315,0.2058,0.1431,0.1495,0.0009,0.0324,1.670,0.835
+4,3.0516,2.6677,0.0525,0.4823,0.1186,0.0975,0.0336,0.0341,2.357,0.589
+8,5.0423,2.0671,0.7100,2.6253,0.3222,0.1248,0.2297,0.2442,1.427,0.178

@@ -1,0 +1,11 @@
+{
+  "cpu": "AMD Ryzen 5 7235HS",
+  "nucleos_fisicos": 4,
+  "nucleos_logicos": 8,
+  "ram_gb": 11.7,
+  "sistema_operativo": "Windows 11 (10.0.26300)",
+  "python": "3.11.5",
+  "numpy": "2.4.6",
+  "mpi": "Microsoft MPI 10.1.12498.18",
+  "mpi_estandar": "2.0"
+}

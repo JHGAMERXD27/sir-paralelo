@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\jwulen\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\jwulen\Documents\sir-paralelo
+plugins: anyio-4.16.0
+collecting ... collected 22 items
+
+tests/test_validacion.py::test_frente_determinista_un_anillo_por_dia PASSED [  4%]
+tests/test_validacion.py::test_frontera_fija_no_entra_contagio_de_fuera PASSED [  9%]
+tests/test_validacion.py::test_conservacion_s_i_r_igual_n[20] PASSED     [ 13%]
+tests/test_validacion.py::test_conservacion_s_i_r_igual_n[50] PASSED     [ 18%]
+tests/test_validacion.py::test_curva_media_contra_campo_medio PASSED     [ 22%]
+tests/test_validacion.py::test_rng_no_depende_del_bloque PASSED          [ 27%]
+tests/test_validacion.py::test_reparto_con_residuo[1000-3] PASSED        [ 31%]
+tests/test_validacion.py::test_reparto_con_residuo[1000-7] PASSED        [ 36%]
+tests/test_validacion.py::test_reparto_con_residuo[50-4] PASSED          [ 40%]
+tests/test_validacion.py::test_reparto_con_residuo[50-8] PASSED          [ 45%]
+tests/test_validacion.py::test_r_efectivo_formula PASSED                 [ 50%]
+tests/test_validacion.py::test_paralelo_identico_50x50_cada_dia[1] PASSED [ 54%]
+tests/test_validacion.py::test_paralelo_identico_50x50_cada_dia[2] PASSED [ 59%]
+tests/test_validacion.py::test_paralelo_identico_50x50_cada_dia[4] PASSED [ 63%]
+tests/test_validacion.py::test_paralelo_identico_50x50_cada_dia[8] PASSED [ 68%]
+tests/test_validacion.py::test_paralelo_identico_50x50_cada_dia[3] PASSED [ 72%]
+tests/test_validacion.py::test_paralelo_identico_50x50_cada_dia[6] PASSED [ 77%]
+tests/test_validacion.py::test_paralelo_identico_1000x1000_dia_365[1] PASSED [ 81%]
+tests/test_validacion.py::test_paralelo_identico_1000x1000_dia_365[2] PASSED [ 86%]
+tests/test_validacion.py::test_paralelo_identico_1000x1000_dia_365[4] PASSED [ 90%]
+tests/test_validacion.py::test_paralelo_identico_1000x1000_dia_365[8] PASSED [ 95%]
+tests/test_validacion.py::test_vector_de_reduccion_tiene_8_campos PASSED [100%]
+
+============================= 22 passed in 40.28s =============================

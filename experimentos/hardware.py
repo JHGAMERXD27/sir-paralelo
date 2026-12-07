@@ -13,6 +13,16 @@ from mpi4py import MPI
 
 SALIDA = Path(__file__).resolve().parent / "hardware.json"
 BYTES_POR_GB = 1024 ** 3
+PRIMER_BUILD_WINDOWS_11 = 22000
+
+
+def sistema_operativo() -> str:
+    """platform.release() dice "10" también en Windows 11: se corrige por el build."""
+    nombre, version = platform.system(), platform.release()
+    if nombre == "Windows":
+        build = int(platform.version().split(".")[-1])
+        version = "11" if build >= PRIMER_BUILD_WINDOWS_11 else version
+    return f"{nombre} {version} ({platform.version()})"
 
 
 def nombre_cpu() -> str:
@@ -37,7 +47,7 @@ def main() -> None:
         "nucleos_fisicos": psutil.cpu_count(logical=False),
         "nucleos_logicos": psutil.cpu_count(logical=True),
         "ram_gb": round(psutil.virtual_memory().total / BYTES_POR_GB, 1),
-        "sistema_operativo": f"{platform.system()} {platform.release()} ({platform.version()})",
+        "sistema_operativo": sistema_operativo(),
         "python": sys.version.split()[0],
         "numpy": np.__version__,
         "mpi": MPI.Get_library_version().strip(),

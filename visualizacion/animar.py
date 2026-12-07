@@ -33,8 +33,8 @@ DIR = Path(__file__).resolve().parent
 DIR_RES = RAIZ / "resultados"
 # S gris claro, I rojo, R azul, fallecidos negro (en el orden de los códigos 0..3).
 COLORES_ESTADO = ["#d9d9d9", "#e03131", "#1c7ed6", "#000000"]
-NOMBRES_CURVA = (("S", "S", COLORES_ESTADO[0]), ("I", "I", COLORES_ESTADO[1]),
-                 ("recuperados", "R", COLORES_ESTADO[2]),
+COLOR_CURVA_S = "#7a7a7a"   # más oscuro que en la grilla para que se vea sobre blanco
+NOMBRES_CURVA = (("S", "S", COLOR_CURVA_S), ("recuperados", "R", COLORES_ESTADO[2]),
                  ("fallecidos", "fallecidos", COLORES_ESTADO[3]))
 COLOR_FRONTERA = "#ffd43b"
 COLOR_DIFERENCIA = ["#ffffff", "#ff00ff"]
@@ -86,7 +86,8 @@ def construir(seq: Path, par: Path, procesos: int):
     total = n * n
 
     fig = plt.figure(figsize=TAM_FIG)
-    rejilla = fig.add_gridspec(2, 3, height_ratios=[3.2, 1], hspace=0.3, wspace=0.08)
+    rejilla = fig.add_gridspec(2, 3, height_ratios=[3.2, 1], hspace=0.25, wspace=0.08,
+                               top=0.86, bottom=0.08, left=0.05, right=0.95)
     ejes = [fig.add_subplot(rejilla[0, i]) for i in range(3)]
     curva = fig.add_subplot(rejilla[1, :])
     cmap = ListedColormap(COLORES_ESTADO)
@@ -106,13 +107,19 @@ def construir(seq: Path, par: Path, procesos: int):
     for col, nombre, color in NOMBRES_CURVA:
         curva.plot(dias_todos, stats[col] / total, color=color, lw=1.6, label=nombre)
     curva.set(xlim=(0, dias_todos[-1]), ylim=(0, 1), xlabel="día", ylabel="fracción")
-    curva.legend(loc="center right", ncol=4, fontsize=8)
+    # I es mucho menor que S y R: va en su propio eje (derecha) para que se vea.
+    eje_i = curva.twinx()
+    eje_i.plot(dias_todos, stats["I"] / total, color=COLORES_ESTADO[1], lw=1.6, label="I (eje der.)")
+    eje_i.set_ylim(0, 1.15 * np.nanmax(stats["I"]) / total)
+    eje_i.set_ylabel("I / N", color=COLORES_ESTADO[1])
+    lineas = curva.get_lines() + eje_i.get_lines()
+    curva.legend(lineas, [l.get_label() for l in lineas], loc="center left", ncol=4, fontsize=8)
     curva.grid(alpha=0.3)
     linea = curva.axvline(0, color="k", lw=1)
-    titulo = fig.suptitle("")
+    titulo = fig.suptitle("", y=0.985)
     leyenda = [plt.Rectangle((0, 0), 1, 1, color=c) for c in COLORES_ESTADO]
-    fig.legend(leyenda, ["S", "I", "R (recuperado)", "fallecido"], loc="upper right",
-               ncol=4, fontsize=9, frameon=False)
+    fig.legend(leyenda, ["S", "I", "R (recuperado)", "fallecido"], loc="upper center",
+               bbox_to_anchor=(0.5, 0.94), ncol=4, fontsize=9, frameon=False)
 
     def actualizar(k: int):
         im_s.set_data(a[k])

@@ -1,0 +1,17 @@
+{
+  "r0_teorico": 4.571132114955357,
+  "r0_empirico": 3.1275296,
+  "pico_infectados": 27433,
+  "dia_pico": 228,
+  "fallecidos": 32616,
+  "recuperados": 656801,
+  "infectados_acumulados": 706392,
+  "susceptibles_finales": 293608,
+  "infectados_finales": 16975,
+  "campo_medio": {
+    "pico_reticula": 0.15429999999999996,
+    "dia_pico_reticula": 31,
+    "pico_edo": 0.45098247759807525,
+    "dia_pico_edo": 16
+  }
+}

@@ -13,8 +13,10 @@ rm -f "$CSV"
 for r in $(seq 1 "$REPETICIONES"); do
   for p in $PROCESOS; do
     echo "p=$p repeticion=$r"
-    # --oversubscribe permite 8 procesos aunque haya menos núcleos (OpenMPI)
-    mpiexec --oversubscribe -n "$p" "$PYTHON" paralelo/sir_mpi.py --n "$N" \
+    # --oversubscribe permite 8 procesos aunque haya menos núcleos (OpenMPI);
+    # mpi_yield_when_idle hace que el proceso que espera ceda la CPU (equivale
+    # a MPICH_PROGRESS_SPIN_LIMIT=1 de MS-MPI usado en run_scaling.ps1)
+    mpiexec --oversubscribe --mca mpi_yield_when_idle 1 -n "$p" "$PYTHON" paralelo/sir_mpi.py --n "$N" \
       --estado-inicial "data/estado_inicial_$N.npy" \
       --susceptibilidad "data/susceptibilidad_$N.npy" \
       --solo-tiempos --tiempos "$CSV" --repeticion "$r" > /dev/null

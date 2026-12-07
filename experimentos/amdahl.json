@@ -1,0 +1,6 @@
+{
+  "fraccion_serial_amdahl": 0.2880946431739109,
+  "error_fraccion_serial": 0.020938387990219798,
+  "fraccion_serial_p_hasta_4": 0.2340688243493235,
+  "speedup_max_amdahl": 3.4710815480048374
+}

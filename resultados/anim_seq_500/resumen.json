@@ -1,0 +1,24 @@
+{
+  "parametros": {
+    "beta": 0.06,
+    "gamma": 0.1,
+    "mu": 0.005,
+    "dias": 365,
+    "semilla": 42,
+    "n": 500,
+    "frac_infectados": 0.0001,
+    "min_infectados": 1,
+    "usar_susceptibilidad": true,
+    "sus_min": 0.5,
+    "sus_max": 1.5,
+    "semilla_datos": 42,
+    "dias_r0": 10
+  },
+  "pico_infectados": 6549,
+  "dia_pico": 273,
+  "fallecidos_totales": 8073,
+  "recuperados_totales": 162538,
+  "infectados_acumulados": 175786,
+  "r0_empirico": 2.92062964862871,
+  "segundos": 1.5364516000008734
+}
