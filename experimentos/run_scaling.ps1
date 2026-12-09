@@ -13,9 +13,17 @@ $ErrorActionPreference = "Stop"
 $raiz = Split-Path -Parent $PSScriptRoot
 Set-Location $raiz
 $csv = "experimentos/tiempos.csv"
-if (Test-Path $csv) { Remove-Item $csv }
+$csvSeq = "experimentos/tiempos_secuencial.csv"
+foreach ($f in $csv, $csvSeq) { if (Test-Path $f) { Remove-Item $f } }
 
 foreach ($r in 1..$Repeticiones) {          # repetición por fuera: reparte el ruido entre p
+    # Referencia: la versión secuencial independiente (sin MPI), mismo problema.
+    Write-Host "secuencial repeticion=$r"
+    & $Python secuencial/sir_seq.py --n $N `
+        --estado-inicial "data/estado_inicial_$N.npy" `
+        --susceptibilidad "data/susceptibilidad_$N.npy" `
+        --solo-tiempos --tiempos $csvSeq --repeticion $r | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "falló la versión secuencial" }
     foreach ($p in $Procesos) {
         Write-Host "p=$p repeticion=$r"
         mpiexec -env MPICH_PROGRESS_SPIN_LIMIT $SpinLimit -n $p $Python paralelo/sir_mpi.py --n $N `

@@ -52,17 +52,24 @@ def tabla_scaling(ruta: Path = EXP / "resumen_scaling.csv"
                   ) -> tuple[str, dict[int, dict[str, float]]]:
     with open(ruta, encoding="utf-8") as f:
         filas = list(csv.DictReader(f))
-    lineas = ["| p | T total (s) | cómputo | comunicación | reducción | S(p) | E(p) |",
-              "|--:|--:|--:|--:|--:|--:|--:|"]
+    lineas = ["| p | T total (s) | cómputo | comunicación | reducción | S(p) | E(p) "
+              "| S vs. sec. |",
+              "|--:|--:|--:|--:|--:|--:|--:|--:|"]
     datos = {}
     for r in filas:
         p = int(r["procesos"])
         datos[p] = {k: float(v) for k, v in r.items()}
+        s_seq = r.get("speedup_vs_secuencial")
+        s_seq_txt = f"{float(s_seq):.2f}" if s_seq else ""
         lineas.append(
             f"| {p} | {float(r['t_total_mediana']):.2f} ± {float(r['t_total_desv']):.2f} "
             f"| {float(r['t_computo_mediana']):.2f} | {float(r['t_comunicacion_mediana']):.2f} "
             f"| {float(r['t_reduccion_mediana']):.2f} | {float(r['speedup']):.2f} "
-            f"| {float(r['eficiencia']):.2f} |")
+            f"| {float(r['eficiencia']):.2f} | {s_seq_txt} |")
+    amd = json.loads((EXP / "amdahl.json").read_text(encoding="utf-8"))
+    if "t_secuencial_mediana" in amd and ruta == EXP / "resumen_scaling.csv":
+        lineas.append(f"| sec. | {amd['t_secuencial_mediana']:.2f} ± "
+                      f"{amd['t_secuencial_desv']:.2f} | | | | | | 1.00 |")
     return "\n".join(lineas), datos
 
 
@@ -104,6 +111,11 @@ def valores() -> dict[str, str]:
         "s4": f"{sc[4]['speedup']:.2f}", "e4": f"{sc[4]['eficiencia']:.2f}",
         "s8": f"{sc[8]['speedup']:.2f}", "e8": f"{sc[8]['eficiencia']:.2f}",
         "s8_sin_yield": f"{sin_yield[8]['speedup']:.2f}",
+        "t_seq": f"{amd['t_secuencial_mediana']:.2f}",
+        "t1": f"{sc[1]['t_total_mediana']:.2f}",
+        "s4_seq": f"{sc[4]['speedup_vs_secuencial']:.2f}",
+        "s8_seq": f"{sc[8]['speedup_vs_secuencial']:.2f}",
+        "n_anim": str(leer_config()["animacion"]["n"]),
         "f_amdahl": f"{amd['fraccion_serial_amdahl']:.3f}",
         "f_fis": f"{amd['fraccion_serial_p_hasta_4']:.3f}",
         "smax": f"{amd['speedup_max_amdahl']:.1f}",

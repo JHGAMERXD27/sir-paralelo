@@ -11,3 +11,8 @@ informe/*.typ
 
 entregables/
 entregables_sir_paralelo.zip
+# Portada con datos personales: solo local
+informe/portada.yaml
+informe/portada.py
+informe/logo_itla.*
+informe/Informe_SIR_Paralelo.pdf

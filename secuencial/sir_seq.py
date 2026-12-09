@@ -7,6 +7,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 import time
@@ -24,6 +25,7 @@ from comun.modelo import (N_VECTOR, TIPO_ESTADO, Parametros,  # noqa: E402
                           vector_inicial)
 
 HALO = 1
+COLUMNAS_TIEMPOS = ("repeticion", "t_total")
 
 
 @dataclass
@@ -70,6 +72,17 @@ def simular(p: Parametros, estado0: np.ndarray, sus: np.ndarray,
     return res
 
 
+def anotar_tiempo(ruta: Path, repeticion: int, segundos: float) -> None:
+    """Agrega una fila al CSV de tiempos de la versión secuencial."""
+    nuevo = not ruta.exists()
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with open(ruta, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if nuevo:
+            w.writerow(COLUMNAS_TIEMPOS)
+        w.writerow([repeticion, f"{segundos:.6f}"])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -78,11 +91,21 @@ def main() -> None:
                         help="carpeta de salida")
     parser.add_argument("--frame-cada", type=int, default=0,
                         help="guardar un snapshot cada N días (0 = no)")
+    parser.add_argument("--tiempos", type=Path,
+                        help="CSV donde anotar el tiempo del bucle (sin E/S)")
+    parser.add_argument("--repeticion", type=int, default=1)
+    parser.add_argument("--solo-tiempos", action="store_true",
+                        help="no escribir grilla final ni CSV (para el scaling)")
     args = parser.parse_args()
     p = parametros_desde_args(args)
 
     estado0, sus = cio.cargar_datos(p, args.estado_inicial, args.susceptibilidad)
     res = simular(p, estado0, sus, args.frame_cada)
+    if args.tiempos:
+        anotar_tiempo(args.tiempos, args.repeticion, res.segundos)
+    if args.solo_tiempos:
+        print(json.dumps({"segundos": res.segundos}))
+        return
 
     args.salida.mkdir(parents=True, exist_ok=True)
     np.save(args.salida / "estado_final.npy", res.estado_final)

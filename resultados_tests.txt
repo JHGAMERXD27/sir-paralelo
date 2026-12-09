@@ -28,4 +28,4 @@ tests/test_validacion.py::test_paralelo_identico_1000x1000_dia_365[4] PASSED [ 9
 tests/test_validacion.py::test_paralelo_identico_1000x1000_dia_365[8] PASSED [ 95%]
 tests/test_validacion.py::test_vector_de_reduccion_tiene_8_campos PASSED [100%]
 
-============================= 22 passed in 40.28s =============================
+============================= 22 passed in 38.59s =============================

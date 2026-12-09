@@ -1,6 +1,8 @@
 {
-  "fraccion_serial_amdahl": 0.2880946431739109,
-  "error_fraccion_serial": 0.020938387990219798,
-  "fraccion_serial_p_hasta_4": 0.2340688243493235,
-  "speedup_max_amdahl": 3.4710815480048374
+  "fraccion_serial_amdahl": 0.2854194833241583,
+  "error_fraccion_serial": 0.012097612203266172,
+  "fraccion_serial_p_hasta_4": 0.26398033693969664,
+  "speedup_max_amdahl": 3.5036150593275166,
+  "t_secuencial_mediana": 5.484634,
+  "t_secuencial_desv": 0.5398788851948184
 }

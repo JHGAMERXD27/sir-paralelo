@@ -8,9 +8,13 @@ REPETICIONES="${REPETICIONES:-5}"
 N="${N:-1000}"
 PYTHON="${PYTHON:-python3}"
 CSV=experimentos/tiempos.csv
-rm -f "$CSV"
+CSV_SEQ=experimentos/tiempos_secuencial.csv
+rm -f "$CSV" "$CSV_SEQ"
 
 for r in $(seq 1 "$REPETICIONES"); do
+  # Referencia: la versión secuencial independiente (sin MPI), mismo problema.
+  echo "secuencial repeticion=$r"
+  "$PYTHON" secuencial/sir_seq.py --n "$N"     --estado-inicial "data/estado_inicial_$N.npy"     --susceptibilidad "data/susceptibilidad_$N.npy"     --solo-tiempos --tiempos "$CSV_SEQ" --repeticion "$r" > /dev/null
   for p in $PROCESOS; do
     echo "p=$p repeticion=$r"
     # --oversubscribe permite 8 procesos aunque haya menos núcleos (OpenMPI);
